@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>嶺翔團隊｜面試介紹</title>
+  <style>
+    :root {
+      --green: #04b86f;
+      --green-dark: #047a53;
+      --ink: #17202a;
+      --muted: #5d6876;
+      --line: #d9e2df;
+      --paper: #f6f8f7;
+      --white: #ffffff;
+      --blue: #173a67;
+      --red: #d9363e;
+      --gold: #bf8f2f;
+      --shadow: 0 18px 44px rgba(11, 46, 34, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(4, 122, 83, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--white);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--white);
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+
+    .hero {
+      min-height: calc(100svh - 64px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(4, 122, 83, 0.92) 0%, rgba(4, 122, 83, 0.78) 42%, rgba(23, 32, 42, 0.34) 100%),
+        url("lingxiang-interview-assets/hero.png") center / cover no-repeat;
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 80px;
+      background: linear-gradient(180deg, rgba(246, 248, 247, 0), var(--paper));
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0 112px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 99px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 7vw, 96px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .hero-lead {
+      max-width: 820px;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: clamp(19px, 2.4vw, 30px);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section.alt {
+      background: var(--white);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.7fr);
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      color: var(--green-dark);
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .muted {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--green-dark);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin-bottom: 10px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .panel p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      margin-bottom: 14px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e8f6ef;
+      color: var(--green-dark);
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .media-band {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .image-zoom {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: inherit;
+      font: inherit;
+    }
+
+    .photo-grid .image-zoom,
+    .wide-photo {
+      width: 100%;
+      height: 250px;
+      border-radius: 8px;
+      background: #eef3f0;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .photo-grid img,
+    .wide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      background: #eef3f0;
+    }
+
+    .wide-photo {
+      height: 420px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding: 28px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 12px;
+      font-size: 26px;
+    }
+
+    .training-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .mindset-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mindset-item {
+      padding: 18px;
+      border-left: 5px solid var(--green);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .mindset-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 20px;
+    }
+
+    .mindset-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .week-plan {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(150px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .day-card {
+      min-width: 150px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .day-card b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--green-dark);
+      font-size: 15px;
+    }
+
+    .day-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .day-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .training-proof {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 30px;
+      padding: 28px;
+      border-radius: 8px;
+      background: #111820;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .training-proof p {
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0;
+    }
+
+    .phone-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .phone-shot {
+      height: 320px;
+      border: 7px solid #2f3742;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #080b0f;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.36);
+      cursor: zoom-in;
+    }
+
+    .phone-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: top;
+      background: #080b0f;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(8, 13, 18, 0.9);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox button {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .lightbox img {
+      max-width: min(1200px, 94vw);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    body.lightbox-lock {
+      overflow: hidden;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1em;
+    }
+
+    li {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .battle {
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .battle .kicker,
+    .battle .muted,
+    .battle li,
+    .battle p {
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .battle .panel {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      box-shadow: none;
+    }
+
+    .battle .panel h3 {
+      color: var(--white);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .benefit-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .benefit b {
+      color: var(--red);
+      font-size: 24px;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .benefit span {
+      color: var(--muted);
+    }
+
+    .fit {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .fit-card {
+      padding: 28px;
+      border-radius: 8px;
+      color: var(--white);
+    }
+
+    .fit-card.good {
+      background: var(--green-dark);
+    }
+
+    .fit-card.bad {
+      background: #2b3340;
+    }
+
+    .fit-card h3 {
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+
+    .fit-card li {
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 700;
+    }
+
+    .quote {
+      padding: 38px;
+      border-left: 8px solid var(--gold);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.35;
+      font-weight: 900;
+    }
+
+    .prep {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .prep-item {
+      padding: 22px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .prep-item b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--green-dark);
+      font-size: 30px;
+    }
+
+    .footer {
+      padding: 36px 0;
+      background: #101820;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .footer strong {
+      color: var(--white);
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .section-head,
+      .media-band,
+      .grid.two,
+      .grid.three,
+      .benefits,
+      .fit,
+      .timeline,
+      .training-grid,
+      .training-proof {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .prep {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .wide-photo {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner {
+        padding: 56px 0 92px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .stats,
+      .prep,
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid .image-zoom {
+        height: 220px;
+      }
+
+      .phone-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-shot {
+        height: 260px;
+      }
+
+      .quote {
+        padding: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#top">
+        <span class="brand-mark">嶺</span>
+        <span>嶺翔團隊｜園區龍慈吉富店</span>
+      </a>
+      <div class="nav-links">
+        <a href="#power">公司火力</a>
+        <a href="#support">新人支援</a>
+        <a href="#training">訓練內容</a>
+        <a href="#plan">90 天養成</a>
+        <a href="#fit">適合對象</a>
+        <a href="#join">入職準備</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">面試者說明資料</div>
+        <h1>加入嶺翔，不是叫你一個人硬拚。</h1>
+        <p class="hero-lead">我們給你一套可以進入房仲事業的作戰系統：主管陪跑、團隊資源、集團聯賣、教育訓練、廣告工具與每天可執行的工作節奏。</p>
+        <div class="hero-actions">
+          <a class="button" href="#support">看新人支援</a>
+          <a class="button secondary" href="#fit">先看適不適合</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="power">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">公司火力</div>
+            <h2>你進來後，背後不是只有一張名片。</h2>
+          </div>
+          <p>房仲業不能只靠熱血。嶺翔團隊背後有品牌、系統、聯賣、社宅與多產品線支援，讓新人有更完整的市場切入點。</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>1950+</strong>
+            <span>四品牌聯賣店頭</span>
+          </div>
+          <div class="stat">
+            <strong>230+</strong>
+            <span>吉富集團團隊人數</span>
+          </div>
+          <div class="stat">
+            <strong>14000+</strong>
+            <span>SPEEDO 社宅媒合戶數</span>
+          </div>
+          <div class="stat">
+            <strong>多線</strong>
+            <span>住宅、土地、工廠、店面、社宅</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap media-band">
+        <div>
+          <div class="kicker">不是只賣一般住宅</div>
+          <h2>我們的戰場，比一般新人想像更大。</h2>
+          <p class="muted">住宅買賣是基本盤，團隊同時接觸店面、土地、工廠、工商地產、新成屋、社會住宅與包租代管。新人不是只能守在一種產品裡面等機會，而是能學會不同市場的判斷方式。</p>
+        </div>
+        <div class="photo-grid">
+          <button class="image-zoom" type="button" data-full="lingxiang-interview-assets/work.png" aria-label="放大查看工作內容與物件照片">
+            <img src="lingxiang-interview-assets/work.png" alt="工作內容與物件照片">
+          </button>
+          <button class="image-zoom" type="button" data-full="lingxiang-interview-assets/training.png" aria-label="放大查看教育訓練與物件照片">
+            <img src="lingxiang-interview-assets/training.png" alt="教育訓練與物件照片">
+          </button>
+          <button class="image-zoom" type="button" data-full="lingxiang-interview-assets/speedo.png" aria-label="放大查看 SPEEDO 社宅資源">
+            <img src="lingxiang-interview-assets/speedo.png" alt="SPEEDO 社宅資源">
+          </button>
+          <button class="image-zoom" type="button" data-full="lingxiang-interview-assets/award.png" aria-label="放大查看團隊獲獎照片">
+            <img src="lingxiang-interview-assets/award.png" alt="團隊獲獎照片">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section battle" id="support">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">新人支援</div>
+            <h2>新人最怕的事，我們一件一件拆掉。</h2>
+          </div>
+          <p>我們不會說房仲很輕鬆，但會給你可以照著做的路徑。你不用第一天就很強，但你要願意被訓練、願意回報、願意執行。</p>
+        </div>
+
+        <div class="grid four"></div>
+        <div class="grid two">
+          <article class="panel">
+            <span class="tag">怕沒客戶</span>
+            <h3>建立固定開發節奏</h3>
+            <p>從商圈熟悉、開發信、募集線、電話追蹤到廣告曝光，讓你每天知道自己該累積什麼。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">怕不懂行情</span>
+            <h3>教你看懂物件與價格</h3>
+            <p>稅務、房價趨勢、社區資訊、重大建設與產品差異，讓你面對客戶不是只憑感覺說話。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">怕不會成交</span>
+            <h3>主管與團隊實戰討論</h3>
+            <p>帶看、議價、斡旋、簽約與交屋流程，不會只叫新人自己猜，重要節點會有人陪你拆解。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">怕沒工具</span>
+            <h3>系統與廣告資源支援</h3>
+            <p>智慧 PRO、Key 系統、物件配對、廣告補助、公司電話與印表資源，讓你有基本火力可以上場。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="training">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">新人訓練不是口號</div>
+            <h2>第一週就讓你知道，每一天該做什麼。</h2>
+          </div>
+          <p>訓練不是坐在教室聽大道理，而是從心態、商圈、拜訪、廣告、契約到回報，一步一步把新人帶進房仲工作的節奏。</p>
+        </div>
+
+        <div class="training-grid">
+          <div class="mindset-list">
+            <div class="mindset-item">
+              <strong>心態歸零</strong>
+              <p>不要預設立場，不要先入為主。聽話照做，是成功的開始；被拒絕要能快速調整。</p>
+            </div>
+            <div class="mindset-item">
+              <strong>目標要明確</strong>
+              <p>設定短、中、長期目標，業績要數據化，才能知道自己每天有沒有往成交靠近。</p>
+            </div>
+            <div class="mindset-item">
+              <strong>方法要記錄</strong>
+              <p>每天檢討完成與未完成的事，不找藉口；把學到的方法、客戶回應與問題留下紀錄。</p>
+            </div>
+            <div class="mindset-item">
+              <strong>保持熱情</strong>
+              <p>快速熟悉專業知識、作業方法與基本功，才不會內耗自己、同事與主管。</p>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <article class="panel">
+              <span class="tag">第一週目標</span>
+              <h3>不是先等成交，是先建立工作肌肉。</h3>
+              <ul>
+                <li>完成 50 張名片交換</li>
+                <li>完成 5 次陌生拜訪</li>
+                <li>掌握 1 個社區的行情數據</li>
+                <li>建立自己的商圈地圖與拜訪路線</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <span class="tag">訓練核心</span>
+              <h3>從心態到作業流程都要能上手。</h3>
+              <ul>
+                <li>自我介紹：陌生人、社區住戶、物業、客戶、親友</li>
+                <li>社區經營：警衛、總幹事、活動與第一線消息</li>
+                <li>591 自售：練習進案、應對客戶與習慣被拒絕</li>
+                <li>代書流程：簽約、用印、完稅、交屋與相關細節</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="week-plan" aria-label="第一週新人訓練流程">
+          <article class="day-card">
+            <b>Day 1</b>
+            <strong>熟悉環境與公司文化</strong>
+            <p>拍照、名片、制服與形象照安排，討論經營池塘，設定第一週具體目標。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 2</b>
+            <strong>認識案件與流程</strong>
+            <p>店長陪同掃街找大售、空屋、空地，學習用 i 智慧 PRO 查謄本與建立追蹤線。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 3</b>
+            <strong>開始拜訪與募集</strong>
+            <p>拜訪前一天蒐集的賣訊，路上同步蒐集物件資訊，回公司 Q&A 與建立名單。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 4</b>
+            <strong>商圈與形象建立</strong>
+            <p>刊登廣告、建立粉專、拜訪社區警衛與店家，晚上做電話開發 role play。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 5</b>
+            <strong>重複基本動作</strong>
+            <p>再次掃街找物件，學習製作物件 DM、形象 DM 與社群素材，練習自售電話。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 6</b>
+            <strong>拜訪流程循環</strong>
+            <p>照路線拜訪賣訊，持續蒐集大售、空屋、空地，回公司檢討與補強募集追蹤。</p>
+          </article>
+          <article class="day-card">
+            <b>Day 7</b>
+            <strong>契約與流程上手</strong>
+            <p>學習進案、契約書、後台上架、銷售資料準備，做第一週小成果發表。</p>
+          </article>
+        </div>
+
+        <div class="training-proof">
+          <div>
+            <div class="kicker">內部訓練資料庫</div>
+            <h2>這不是臨時講給面試者聽的漂亮話。</h2>
+            <p>新人訓練資料把心態、學習方法、社區經營、目標設定、契約流程與客戶互動整理成可反覆複習的內容。新人遇到問題，可以回到資料、問主管、做紀錄，再進市場修正。</p>
+          </div>
+          <div class="phone-strip" aria-label="內部訓練資料截圖">
+            <button class="phone-shot image-zoom" type="button" data-full="lingxiang-interview-assets/mindset-01.jpg" aria-label="放大查看新人心態訓練截圖">
+              <img src="lingxiang-interview-assets/mindset-01.jpg" alt="新人心態訓練截圖">
+            </button>
+            <button class="phone-shot image-zoom" type="button" data-full="lingxiang-interview-assets/mindset-05.jpg" aria-label="放大查看社區經營訓練截圖">
+              <img src="lingxiang-interview-assets/mindset-05.jpg" alt="社區經營訓練截圖">
+            </button>
+            <button class="phone-shot image-zoom" type="button" data-full="lingxiang-interview-assets/mindset-06.jpg" aria-label="放大查看商圈與契約流程訓練截圖">
+              <img src="lingxiang-interview-assets/mindset-06.jpg" alt="商圈與契約流程訓練截圖">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="plan">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">90 天養成</div>
+            <h2>不是放生式入職，而是分階段建立作戰能力。</h2>
+          </div>
+          <p>新人最重要的不是一開始就成交，而是前 90 天建立穩定動作、懂市場、敢開發、會回報，讓自己有機會累積成交。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="step">
+            <h3>1-30 天｜建立基本功</h3>
+            <ul>
+              <li>認識商圈、社區與物件類型</li>
+              <li>熟悉稅務、房價趨勢、開發基本話術</li>
+              <li>學會回報行程與整理客戶紀錄</li>
+            </ul>
+          </article>
+          <article class="step">
+            <h3>31-60 天｜開始上場</h3>
+            <ul>
+              <li>固定開發信、募集線與電話追蹤</li>
+              <li>練習介紹物件、帶看與客戶需求判斷</li>
+              <li>每週檢討動作數字與客戶進度</li>
+            </ul>
+          </article>
+          <article class="step">
+            <h3>61-90 天｜進入實戰</h3>
+            <ul>
+              <li>參與案件討論與議價策略</li>
+              <li>建立個人商圈與開發名單</li>
+              <li>挑戰獨立作業與成交機會</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">每天怎麼打</div>
+            <h2>房仲不是靠運氣，是靠每天把基本動作做到。</h2>
+          </div>
+          <p>我們會要求數字與回報，不是為了管人，而是讓你知道自己有沒有真的在累積成交機會。</p>
+        </div>
+
+        <div class="grid three">
+          <article class="panel">
+            <h3>每日動作</h3>
+            <ul>
+              <li>回報今日行程</li>
+              <li>客戶追蹤與通勤話紀錄</li>
+              <li>買方、賣方聯繫狀況整理</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>每週動作</h3>
+            <ul>
+              <li>開發信、募集線、曝光廣告</li>
+              <li>商耕日、團看日與案件討論</li>
+              <li>檢查開發量與客戶推進狀態</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>每月檢討</h3>
+            <ul>
+              <li>檢討名單、帶看、出價與委託數</li>
+              <li>修正商圈與產品策略</li>
+              <li>把努力變成可追蹤的進度</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap benefits">
+        <div>
+          <div class="kicker">福利與獎金</div>
+          <h2>公司給資源，也把成果回到願意執行的人身上。</h2>
+          <p class="muted">這裡不是保證收入的地方，但只要你願意做基本功、累積客戶、挑戰成交，公司制度會把資源放在願意執行的人身上。</p>
+        </div>
+        <div class="benefit-list">
+          <div class="benefit">
+            <b>廣告</b>
+            <span>刊登廣告補助，含 591、樂屋、5168 等曝光資源。</span>
+          </div>
+          <div class="benefit">
+            <b>工具</b>
+            <span>公司電話、印表機、智慧 PRO 與物件管理支援。</span>
+          </div>
+          <div class="benefit">
+            <b>獎金</b>
+            <span>委託、專任委託、大售與進案獎金制度。</span>
+          </div>
+          <div class="benefit">
+            <b>旅遊</b>
+            <span>達成年度業績目標，可參與國內外員工旅遊。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">先講清楚</div>
+            <h2>我們要找的不是最會講話的人，是願意穩定執行的人。</h2>
+          </div>
+          <p>面試不是互相畫大餅。你要知道這份工作有壓力，公司也要知道你是不是能被訓練、能開發、能面對市場。</p>
+        </div>
+
+        <div class="fit">
+          <article class="fit-card good">
+            <h3>適合你，如果你願意</h3>
+            <ul>
+              <li>把房仲當事業，不只是找工作</li>
+              <li>每天做開發、追蹤與回報</li>
+              <li>接受主管要求與數字檢討</li>
+              <li>面對拒絕後還能繼續行動</li>
+              <li>想用 90 天建立新的工作節奏</li>
+            </ul>
+          </article>
+          <article class="fit-card bad">
+            <h3>不適合你，如果你只想</h3>
+            <ul>
+              <li>穩定上下班，不想承擔業績壓力</li>
+              <li>等公司直接給客戶，不想主動開發</li>
+              <li>不願意回報、不願意被管理</li>
+              <li>遇到拒絕就放棄</li>
+              <li>只看高獎金，卻不想做基本功</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="quote">我們不保證你輕鬆成交，但我們不會讓你一個人在市場裡亂衝。公司給你方法、工具、主管陪跑與團隊資源，剩下的就是你願不願意照節奏執行。</div>
+      </div>
+    </section>
+
+    <section class="section" id="join">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">正式加入前</div>
+            <h2>入職需要準備的基本資料與項目。</h2>
+          </div>
+          <p>以下費用與退費條件依公司當下制度為準，面試時可由主管再逐項說明。</p>
+        </div>
+
+        <div class="prep">
+          <div class="prep-item">
+            <b>01</b>
+            <strong>制服製作</strong>
+            <p class="muted">費用 4500 元，製作完成後一年全額退款。</p>
+          </div>
+          <div class="prep-item">
+            <b>02</b>
+            <strong>形象照拍攝</strong>
+            <p class="muted">費用 1500 元，拍攝完成一年後全額退費。</p>
+          </div>
+          <div class="prep-item">
+            <b>03</b>
+            <strong>良民證</strong>
+            <p class="muted">費用 100 元，網路申請後可郵寄或自取。</p>
+          </div>
+          <div class="prep-item">
+            <b>04</b>
+            <strong>保證金</strong>
+            <p class="muted">費用 1000 元，三個月後退款，需家人或配偶簽署保證書。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>嶺翔團隊｜園區龍慈吉富店</strong>
+      <span>　面試展示用資料。制度與金額以公司最新公告為準。</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="imageLightbox" aria-hidden="true" role="dialog" aria-label="圖片放大檢視">
+    <button type="button" aria-label="關閉圖片">×</button>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    const lightbox = document.querySelector("#imageLightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxClose = lightbox.querySelector("button");
+
+    function openLightbox(button) {
+      const image = button.querySelector("img");
+      lightboxImage.src = button.dataset.full;
+      lightboxImage.alt = image ? image.alt : "放大圖片";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.classList.add("lightbox-lock");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("lightbox-lock");
+      lightboxImage.src = "";
+    }
+
+    document.querySelectorAll(".image-zoom[data-full]").forEach((button) => {
+      button.addEventListener("click", () => openLightbox(button));
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
